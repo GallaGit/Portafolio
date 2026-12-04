@@ -1,0 +1,46 @@
+---
+import HeroScene from "../HeroScene";
+import { useTranslations, hasContactContent, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+const showContact = hasContactContent();
+---
+
+<section id="inicio" class="hero wrap" data-hero>
+  <div class="hero__copy">
+    <p class="kicker" data-hero-item>{t("hero.kicker")}</p>
+    <h1 data-hero-item>Ociel Gallardo</h1>
+    <p class="hero__role" data-hero-item>{t("hero.title")}</p>
+    <p class="muted hero__subtitle" data-hero-item>{t("hero.subtitle")}</p>
+    <div class="hero__cta" data-hero-item>
+      <a class="btn btn--primary" href="#proyectos" data-magnetic>{t("hero.ctaProjects")}</a>
+      {showContact && (
+        <a class="btn" href="#contacto" data-magnetic>{t("hero.ctaContact")}</a>
+      )}
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true" data-parallax="-36">
+    <div class="hero-fallback">
+      <svg viewBox="0 0 200 200" role="img" aria-label="">
+        <defs>
+          <radialGradient id="heroGlow" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#7A1F2B" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#202124" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="88" fill="url(#heroGlow)" />
+        <polygon points="100,18 178,66 178,134 100,182 22,134 22,66" fill="#7A1F2B" />
+        <polygon
+          points="100,18 178,66 178,134 100,182 22,134 22,66"
+          fill="none"
+          stroke="#F5F0E8"
+          stroke-width="1.2"
+          opacity="0.45"
+        />
+        <circle cx="100" cy="100" r="10" fill="#F5F0E8" opacity="0.85" />
+      </svg>
+    </div>
+    <HeroScene client:visible />
+  </div>
+</section>

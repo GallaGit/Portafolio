@@ -1,0 +1,45 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@fontsource-variable/manrope";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import MotionRoot from "../components/MotionRoot";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const site = Astro.site ?? new URL("https://galladev.com");
+const esUrl = new URL("/", site).href;
+const enUrl = new URL("/en/", site).href;
+const skipLabel = lang === "es" ? "Saltar al contenido" : "Skip to content";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={t("meta.description")} />
+    <meta name="theme-color" content="#202124" />
+    <title>{t("meta.title")}</title>
+    <link rel="canonical" href={lang === "es" ? esUrl : enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">{skipLabel}</a>
+    <Header lang={lang} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <MotionRoot client:load />
+  </body>
+</html>

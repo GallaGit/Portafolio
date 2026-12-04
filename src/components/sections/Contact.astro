@@ -1,0 +1,50 @@
+---
+import {
+  useTranslations,
+  contactLinks,
+  hasContactContent,
+  type Lang,
+} from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+if (!hasContactContent()) return;
+---
+
+<section id="contacto" class="section">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t("contact.kicker")}</p>
+      <h2>{t("contact.title")}</h2>
+    </div>
+    <ul class="contact-links" data-reveal>
+      {contactLinks.github && (
+        <li>
+          <a
+            class="btn"
+            href={contactLinks.github}
+            rel="noopener noreferrer"
+            data-magnetic
+          >{t("contact.github")}</a>
+        </li>
+      )}
+      {contactLinks.email && (
+        <li>
+          <a class="btn" href={`mailto:${contactLinks.email}`} data-magnetic>
+            {t("contact.email")}
+          </a>
+        </li>
+      )}
+      {contactLinks.linkedin && (
+        <li>
+          <a
+            class="btn"
+            href={contactLinks.linkedin}
+            rel="noopener noreferrer"
+            data-magnetic
+          >{t("contact.linkedin")}</a>
+        </li>
+      )}
+    </ul>
+  </div>
+</section>

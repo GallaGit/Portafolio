@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import { useTranslations, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="proyectos" class="section">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t("projects.kicker")}</p>
+      <h2>{t("projects.title")}</h2>
+    </div>
+    <ul class="card-list">
+      {projects.map(({ data: p }) => {
+        const description = lang === "en" ? p.description_en : p.description;
+        const role = lang === "en" ? p.role_en : p.role;
+        return (
+          <li class="card" data-reveal>
+            <div class="card__badges">
+              {p.featured && <span class="example-flag">{t("projects.featured")}</span>}
+              {p.kind === "colaboracion" && (
+                <span class="example-flag example-flag--muted">{t("projects.collab")}</span>
+              )}
+            </div>
+            <h3>{p.title}</h3>
+            <p class="muted">{description}</p>
+            {role && <p class="muted card__role">{role}</p>}
+            <ul class="tags">
+              {p.stack.map((s) => <li>{s}</li>)}
+            </ul>
+            {p.prs && (
+              <details>
+                <summary>{t("projects.mergedPrs")} ({p.prs.length})</summary>
+                <ul class="pr-list">
+                  {p.prs.map((pr) => (
+                    <li>
+                      <a href={pr.url} rel="noopener noreferrer">{pr.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            <div class="links">
+              {p.repo && (
+                <a href={p.repo} rel="noopener noreferrer">{t("projects.repo")}</a>
+              )}
+              {p.demo && (
+                <a href={p.demo} rel="noopener noreferrer">{t("projects.demo")}</a>
+              )}
+              {p.video && (
+                <a href={p.video} rel="noopener noreferrer">{t("projects.video")}</a>
+              )}
+              {p.prs_url && (
+                <a href={p.prs_url} rel="noopener noreferrer">{t("projects.myPrs")}</a>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
