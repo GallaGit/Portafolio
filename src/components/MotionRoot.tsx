@@ -82,8 +82,12 @@ export default function MotionRoot() {
 
       gsap.ticker.add(() => {
         if (!cursorEl) return;
-        pos.x += (target.x - pos.x) * 0.22;
-        pos.y += (target.y - pos.y) * 0.22;
+        const dx = target.x - pos.x;
+        const dy = target.y - pos.y;
+        // Seguimiento cercano: lerp alto + snap bajo 0.4px para precisión al apuntar.
+        const ease = Math.hypot(dx, dy) < 0.4 ? 1 : 0.62;
+        pos.x += dx * ease;
+        pos.y += dy * ease;
         cursorEl.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
       });
     };
@@ -167,7 +171,7 @@ export default function MotionRoot() {
         });
 
         gsap.utils.toArray<HTMLElement>("[data-magnetic]").forEach((btn) => {
-          const strength = 18;
+          const strength = 28;
           const onMove = (e: PointerEvent) => {
             const rect = btn.getBoundingClientRect();
             const x = e.clientX - rect.left - rect.width / 2;
@@ -175,12 +179,12 @@ export default function MotionRoot() {
             gsap.to(btn, {
               x: x / strength,
               y: y / strength,
-              duration: 0.35,
+              duration: 0.18,
               ease: "power2.out",
             });
           };
           const onLeave = () => {
-            gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "power3.out" });
+            gsap.to(btn, { x: 0, y: 0, duration: 0.28, ease: "power3.out" });
           };
           btn.addEventListener("pointermove", onMove);
           btn.addEventListener("pointerleave", onLeave);
