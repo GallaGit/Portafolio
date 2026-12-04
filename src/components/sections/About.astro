@@ -1,0 +1,37 @@
+---
+import { useTranslations, certificateUrl, skills, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="sobre-mi" class="section">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t("about.kicker")}</p>
+      <h2>{t("about.title")}</h2>
+      {t("about.short").map((p) => <p>{p}</p>)}
+      <details class="bio-long">
+        <summary>{t("about.more")}</summary>
+        {t("about.long").map((p) => <p class="muted">{p}</p>)}
+      </details>
+      {certificateUrl && (
+        <p>
+          <a href={certificateUrl} rel="noopener noreferrer">{t("about.cert")}</a>
+        </p>
+      )}
+    </div>
+    <h3 class="skills-heading" data-reveal>{t("skills.title")}</h3>
+    <div class="skill-groups">
+      {skills[lang].map((g) => (
+        <div class="skill-block" data-reveal>
+          <p class="kicker">{g.group}</p>
+          <ul class="tags">
+            {g.items.map((i) => <li>{i}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

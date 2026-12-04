@@ -1,0 +1,42 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { languages, useTranslations, hasContactContent, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const links = [
+  { href: "#sobre-mi", label: t("nav.about") },
+  { href: "#proyectos", label: t("nav.projects") },
+  ...(hasContactContent() ? [{ href: "#contacto", label: t("nav.contact") }] : []),
+];
+---
+
+<header class="site-header" transition:persist="site-header">
+  <div class="wrap nav">
+    <a class="brand" href={getRelativeLocaleUrl(lang, "")}>Galla<span>Dev</span></a>
+    <nav aria-label={lang === "es" ? "Principal" : "Main"}>
+      <ul class="nav-links">
+        {links.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-label={t("nav.lang")} class="lang-switch">
+      <ul class="nav-links">
+        {(Object.keys(languages) as Lang[]).map((code) => (
+          <li>
+            <a
+              href={getRelativeLocaleUrl(code, "")}
+              hreflang={code}
+              lang={code}
+              aria-current={code === lang ? "page" : undefined}
+              aria-label={languages[code]}
+              data-astro-prefetch
+            >{code.toUpperCase()}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
