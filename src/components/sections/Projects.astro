@@ -38,7 +38,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
                 <ul class="pr-list">
                   {p.prs.map((pr) => (
                     <li>
-                      <a href={pr.url} rel="noopener noreferrer">{pr.title}</a>
+                      <a href={pr.url} target="_blank" rel="noopener noreferrer">{pr.title}</a>
                     </li>
                   ))}
                 </ul>
@@ -46,16 +46,16 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
             )}
             <div class="links">
               {p.repo && (
-                <a href={p.repo} rel="noopener noreferrer">{t("projects.repo")}</a>
+                <a href={p.repo} target="_blank" rel="noopener noreferrer">{t("projects.repo")}</a>
               )}
               {p.demo && (
-                <a href={p.demo} rel="noopener noreferrer">{t("projects.demo")}</a>
+                <a href={p.demo} target="_blank" rel="noopener noreferrer">{t("projects.demo")}</a>
               )}
               {p.video && (
-                <a href={p.video} rel="noopener noreferrer">{t("projects.video")}</a>
+                <a href={p.video} target="_blank" rel="noopener noreferrer">{t("projects.video")}</a>
               )}
               {p.prs_url && (
-                <a href={p.prs_url} rel="noopener noreferrer">{t("projects.myPrs")}</a>
+                <a href={p.prs_url} target="_blank" rel="noopener noreferrer">{t("projects.myPrs")}</a>
               )}
             </div>
           </li>

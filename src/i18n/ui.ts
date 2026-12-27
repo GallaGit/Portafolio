@@ -104,15 +104,16 @@ export function useTranslations(lang: Lang) {
 }
 
 /** Hueco: URL del certificado. Vacío = oculto. */
-export const certificateUrl = "";
+export const certificateUrl =
+  "https://certificate.4geeks.com/dda8d1348c357372c96a034572b595860c35a1ad";
 
 /**
  * Contacto público. Vacío = oculto (no inventar email/LinkedIn/formulario).
  * GitHub está confirmado en el contexto del portafolio.
  */
 export const contactLinks = {
-  email: "",
-  linkedin: "",
+  email: "ociel@galladev.com",
+  linkedin: "https://www.linkedin.com/in/ociel-gallardo",
   github: "https://github.com/GallaGit",
 } as const;
 
