@@ -8,5 +8,4 @@ demo: https://gallagit.github.io/preparto-app/
 featured: false
 kind: personal
 order: 2
-draft_review: true
 ---

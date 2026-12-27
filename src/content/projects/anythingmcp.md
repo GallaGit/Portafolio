@@ -36,5 +36,4 @@ prs:
     url: https://github.com/HelpCode-ai/anythingmcp/pull/1034
 prs_url: https://github.com/HelpCode-ai/anythingmcp/pulls?q=is%3Apr+author%3AGallaGit+is%3Amerged
 order: 4
-draft_review: true
 ---
